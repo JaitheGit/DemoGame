@@ -4,47 +4,9 @@ local RunService = game:GetService("RunService")
 
 local RemoteEvent = script:WaitForChild("RemoteEvent")
 
---[[
-	========================================================================
-		SPIRAL GROUND CONSTRUCTOR
-	========================================================================
+ 
 
-	This script listens to a RemoteEvent and procedurally creates a forward-
-	traveling spiral made of ground spikes/segments that rise from the floor.
-
-	Design goals:
-	- Single script solution
-	- Good structure and readability
-	- Demonstrates broad Roblox API understanding
-	- Uses raycasting, CFrame math, TweenService, Debris, and metatables
-	- Efficient enough to be practical in an actual game
-
-	How it works:
-	1. The player fires the remote.
-	2. The server validates the character and finds the player’s root part.
-	3. A forward origin point is chosen in front of the player.
-	4. Multiple sample points are generated along a spiral path:
-		- The spiral advances along LookVector
-		- It swings side to side using RightVector
-		- Each point is projected down to the ground using a raycast
-	5. At each valid point, a new part rises from the ground
-	6. Each part copies the detected floor’s color/material so the effect feels
-	   embedded into the environment instead of randomly spawned
-
-	Variant meanings:
-	"1" = tight spiral
-	"2" = medium spiral
-	"3" = wide spiral
-
-	Optional third argument:
-		part
-	If the caller passes a BasePart, the script will try to use that part as a
-	reference for starting placement when sensible, but it is not required.
-
-	========================================================================
-]]
-
--- Folder used to keep generated pieces organized in Workspace
+ 
 local effectsfoldername = "GeneratedSpiralEffects"
 
 local effectsFolder = workspace:FindFirstChild(effectsfoldername)
@@ -54,11 +16,7 @@ if not effectsFolder then
 	effectsFolder.Parent = workspace
 end
 
---[[
-	Configuration for each variant.
-	The goal here is to keep the main generation code generic and let the
-	variant dictate the “personality” of the spiral.
-]]
+--configs
 local variantconfig = {
 	["1"] = {
 		segments = 28,
